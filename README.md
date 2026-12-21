@@ -61,7 +61,7 @@ Save photos into the `images/` folder with exactly these names (JPG, about 1600 
 - Only post a client's photo with their written permission.
 
 ## 5. Change the colours
-At the top of `css/style.css`, change the values in `:root`. Everything follows.
+At the top of `css/style.css`, change the values in `:root`. Everything follows. `--teal` and `--teal-light` are the highlight colours; `--porcelain` is the page background (white).
 
 ## 6. See it on your computer
 Double-click `index.html`, or run `python3 -m http.server` in this folder and open http://localhost:8000.
