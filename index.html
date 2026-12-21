@@ -127,8 +127,22 @@
       </div>
     </section>
 
+    <section class="block" id="studio">
+      <div class="wrap">
+        <h2 data-i18n="studio.h2">The studio</h2>
+        <p class="section-lede" data-i18n="studio.lede">[A line about the space, e.g. a calm private room in [Area].]</p>
+        <ul class="studio-grid">
+          <li class="studio-slot s-wide"><div class="ph-room" role="img" aria-label="Photo placeholder" data-i18n-aria="ph.aria"><span data-i18n="studio.p1">Studio</span></div></li>
+          <li class="studio-slot"><div class="ph-room" role="img" aria-label="Photo placeholder" data-i18n-aria="ph.aria"><span data-i18n="studio.p2">Treatment room</span></div></li>
+          <li class="studio-slot"><div class="ph-room" role="img" aria-label="Photo placeholder" data-i18n-aria="ph.aria"><span data-i18n="studio.p3">Reception</span></div></li>
+          <li class="studio-slot"><div class="ph-room" role="img" aria-label="Photo placeholder" data-i18n-aria="ph.aria"><span data-i18n="studio.p4">Details</span></div></li>
+        </ul>
+        <!-- Photos are picked up automatically: save them as images/salon-1.jpg to salon-4.jpg -->
+      </div>
+    </section>
+
     <section class="block" id="good-to-know">
-      <div class="wrap narrow">
+      <div class="wrap">
         <h2 data-i18n="know.h2">Good to know</h2>
         <dl class="faq">
           <div><dt data-i18n="q1.q">How long does it last?</dt><dd data-i18n="q1.a">[Add the artist's honest range, for example 1 to 3 years depending on skin type, treatment and aftercare.]</dd></div>
@@ -158,6 +172,11 @@
           <div>
             <h2 data-i18n="book.h2">Book a consultation</h2>
             <p class="section-lede" data-i18n="book.intro">Tell us what you are interested in and when suits you. We will reply with available dates. Nothing is booked until we confirm it with you.</p>
+
+            <div id="link-block" hidden>
+              <a class="btn btn-primary" id="book-link" href="#" target="_blank" rel="noopener" data-i18n="b.book">Book online</a>
+            </div>
+            <div id="embed-block" hidden></div>
 
             <form id="booking" class="form" method="post">
               <div class="field">
@@ -207,7 +226,8 @@
           <aside class="contact-side">
             <h3 data-i18n="msg.h">Prefer to message?</h3>
             <p class="actions">
-              <a class="btn" href="https://wa.me/440000000000">WhatsApp [07xxx xxxxxx]</a>
+              <a class="btn btn-wa" id="wa-link" href="https://wa.me/440000000000" target="_blank" rel="noopener"><span data-i18n="b.wa">Message on WhatsApp</span></a>
+              <a class="btn" id="call-link" href="tel:+440000000000" hidden><span data-i18n="b.call">Call</span> <span id="call-num">[07xxx xxxxxx]</span></a>
               <a class="btn" href="https://www.instagram.com/[handle]/">Instagram @[handle]</a>
             </p>
             <p class="small" data-i18n="msg.photo">Send a photo of your brows or eyes without makeup if you can. It helps us advise you.</p>
@@ -229,6 +249,11 @@
       <p data-i18n="foot.note">[Add insurance, licence or registration details if the local council requires them.]</p>
     </div>
   </footer>
+
+  <div class="stick-bar" id="stick-bar" hidden>
+    <a class="btn btn-primary" id="stick-wa" href="https://wa.me/440000000000" target="_blank" rel="noopener" data-i18n="b.wa">Message on WhatsApp</a>
+    <a class="btn" id="stick-call" href="tel:+440000000000" data-i18n="b.call">Call</a>
+  </div>
 
   <script src="js/config.js"></script>
   <script src="js/i18n.js"></script>

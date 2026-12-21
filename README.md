@@ -18,35 +18,47 @@ The English text is in `index.html`. The Traditional Chinese text is in `js/i18n
 - Placeholders in `[square brackets]` appear in both languages. Replace them in both.
 - Have a Chinese speaker read the Chinese wording before launch, especially the treatment names.
 
-## 3. Connect the booking form
-The form needs somewhere to send requests, because a GitHub Pages site cannot receive them by itself. Until you connect it, the form shows a "not connected" message.
+## 3. Set up the booking section
+Open `js/config.js` and choose how clients book by setting `mode`:
 
-**Option A: Google Sheet plus email (free, recommended)**
+| mode | What visitors see | Use it for |
+|---|---|---|
+| `'whatsapp'` | WhatsApp and Call buttons. The enquiry form opens WhatsApp with the details already written. On phones a WhatsApp and Call bar stays at the bottom of the screen. | Salons, karaoke places and anyone who already takes bookings by WhatsApp or phone. This is the default. |
+| `'form'` | The enquiry form is sent to you and saved in a Google Sheet. | Businesses that want requests emailed to them. Needs the setup below. |
+| `'link'` | A "Book online" button that opens their booking page. | Anyone already using Fresha, Booksy, Setmore, Calendly or Square. |
+| `'embed'` | Their booking calendar shown inside the page. | Same as above, if the tool allows embedding. |
+
+Also fill in `whatsapp` (country code first, no plus and no leading zero, for example `447123456789`) and `phone` (for example `020 7123 4567`). Empty values hide the matching buttons.
+For `link` and `embed`, copy the booking page address from the client's own booking tool into `bookingUrl`. The client keeps their own account and login.
+
+**Setting up mode `'form'` (Google Sheet plus email, free)**
 1. Create a new, private Google Sheet called "Arch Beauty requests". Do not publish it or share the link. It will hold clients' names and phone numbers.
 2. In the sheet: Extensions, Apps Script. Delete the sample code and paste in `docs/booking-form-apps-script.gs`. Change `OWNER_EMAIL` at the top.
 3. Deploy, New deployment, type "Web app". Execute as: Me. Who has access: Anyone. Click Deploy and approve the permissions.
-4. Copy the Web app URL, open `js/config.js` and paste it between the quotes after `formEndpoint:`.
+4. Copy the Web app URL and paste it between the quotes after `formEndpoint:` in `js/config.js`, and set `mode: 'form'`.
 5. Upload the changed file to GitHub, then send a test request from the live site. A new row and an email should arrive.
 6. If you later edit the script, use Deploy, Manage deployments, Edit, New version. The URL stays the same.
+You can use Formspree instead: create a form at formspree.io and paste its URL into `formEndpoint`.
 
-**Option B: Formspree (simplest, free for a few requests a month)**
-Create a form at formspree.io, then paste its URL into `formEndpoint`. Requests are emailed to the artist.
-
-**Option C: WhatsApp only**
-Leave `formEndpoint` empty and set `whatsapp` in `js/config.js` (for example `447123456789`). The button then opens WhatsApp with the details already written, and the client presses send.
-
-Form notes:
-- The form asks for name, phone, optional email, treatment, preferred times and notes. It tells clients not to send health details there.
-- It collects personal data, so add a short privacy notice (what you collect, why, how long you keep it) and put its link in the consent line. Check whether you need to register with the ICO.
+Notes:
+- The form asks for name, phone, optional email, treatment, preferred times and notes, and tells clients not to send health details.
+- Modes `'form'` collects personal data, so add a short privacy notice (what you collect, why, how long you keep it) and put its link in the consent line. Check whether you need to register with the ICO.
 - A hidden field catches most spam bots. There is no captcha.
-- A request is not a booking. The success message says so, so reply to each one.
+- Embedded booking widgets can set cookies. A plain `link` button is simpler for privacy. Check the tool's cookie details if you embed.
+- Check the booking works on a phone every few months, because a booking tool can change its embed code.
 
 ## 4. Add photos
-Put photos in `images/`, resized to about 1600 pixels on the long side.
-- Hero: replace the `<svg>` inside `<figure class="hero-frame">` with `<img src="images/hero.jpg" alt="[Describe the photo]">`. It is cropped to an arch shape.
-- Results: replace each `<div class="ph">` block with `<img src="images/result-1.jpg" alt="[Describe the photo]" loading="lazy">`.
+Save photos into the `images/` folder with exactly these names (JPG, about 1600 pixels on the long side). The page picks them up by itself, so there is no code to edit. Any photo you leave out keeps its drawing or placeholder.
+
+| File name | Where it appears |
+|---|---|
+| `hero.jpg` | Full-width photo across the top. Text sits over it on the left, so use a photo with calm space on the left (landscape, at least 1600 pixels wide) |
+| `salon-1.jpg` to `salon-4.jpg` | "The studio" section. `salon-1` is shown largest |
+| `treatment-1.jpg` to `treatment-5.jpg` | Replaces the drawing for each treatment, in order: ombré powder, nano hair stroke, 4D combo, micro-nano eyeliner, 3D eyeliner |
+| `result-1.jpg` to `result-3.jpg` | Results section |
+
+- Once all your photos are in, you can delete the unused placeholder wording in the studio and results sections.
 - Only post a client's photo with their written permission.
-- Treatment drawings can later be swapped for real close-up photos in the same way.
 
 ## 5. Change the colours
 At the top of `css/style.css`, change the values in `:root`. Everything follows.
