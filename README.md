@@ -48,20 +48,19 @@ Notes:
 - Check the booking works on a phone every few months, because a booking tool can change its embed code.
 
 ## 4. Add photos
-Save photos into the `images/` folder with exactly these names (JPG, about 1600 pixels on the long side). The page picks them up by itself, so there is no code to edit. Any photo you leave out keeps its drawing or placeholder.
+Photos live in the `images/` folder and are already in place for the hero, one treatment and two before and after results. To replace one, save a new file with exactly the same name (JPG, about 1000 to 1600 pixels wide). There is no code to edit.
 
 | File name | Where it appears |
 |---|---|
-| `hero.jpg` | Full-width photo across the top. Text sits over it on the left, so use a photo with calm space on the left (landscape, at least 1600 pixels wide) |
-| `salon-1.jpg` to `salon-4.jpg` | "The studio" section. `salon-1` is shown largest |
-| `treatment-1.jpg` to `treatment-5.jpg` | Replaces the drawing for each treatment, in order: ombré powder, nano hair stroke, 4D combo, micro-nano eyeliner, 3D eyeliner |
-| `result-1.jpg` to `result-3.jpg` | Results section |
+| `hero.jpg` | The photo beside the headline at the top |
+| `treatment-1.jpg` to `treatment-5.jpg` | Replaces the drawing for each treatment, in order: ombré powder, nano hair stroke, 4D combo, micro-nano eyeliner, 3D eyeliner. `treatment-2.jpg` is already added. Any you leave out keep their drawing |
+| `result-1-before.jpg`, `result-1-after.jpg`, `result-2-before.jpg`, `result-2-after.jpg` | The Results section. The "Before" and "After" labels are added by the page, so use plain photos without text on them. To add a third pair, copy one of the Results list items in `index.html` |
 
-- Once all your photos are in, you can delete the unused placeholder wording in the studio and results sections.
+- The result photos are wide strips about 8 to 3 in shape. Crop new ones to the same shape.
 - Only post a client's photo with their written permission.
 
 ## 5. Change the colours
-At the top of `css/style.css`, change the values in `:root`. Everything follows. `--plum` is the one accent colour (champagne gold); the rest is black, white and grey. Fonts are Abril Fatface (headings), Dancing Script (the name in the header) and Roboto (text).
+At the top of `css/style.css`, change the values in `:root`. Everything follows. The page is sand and taupe, with `--plum` (deep mocha) as the small accent. Fonts: Sacramento (script), Syne (headings), Fira Mono (small print) and Jost (text).
 
 ## 6. See it on your computer
 Double-click `index.html`, or run `python3 -m http.server` in this folder and open http://localhost:8000.
