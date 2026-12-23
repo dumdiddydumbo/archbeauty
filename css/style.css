@@ -336,3 +336,42 @@ html:lang(zh-HK) .treat-body h3 { font-family: 'Noto Sans HK', sans-serif; font-
   .hero-grid { grid-template-columns: 1fr 1fr; gap: 56px; }
 }
 @media (min-width: 860px) { #treatments.block { padding-top: 40px; } }
+
+/* full-bleed photo hero (salon64 style) */
+.site-header { position: absolute; left: 0; right: 0; top: 0; background: transparent; border-bottom: 1px solid rgba(255,255,255,.55); }
+.site-header .mark, .site-header nav a, .site-header .lang-btn { color: #fff; }
+.site-header .mark { font-weight: 700; }
+.site-header nav .nav-cta { background: transparent; color: #fff; border: 1px solid #fff; }
+.site-header nav .nav-cta:hover { background: #fff; color: var(--ink); }
+.site-header .lang-btn { border-color: rgba(255,255,255,.7); background: transparent; }
+.hero { position: relative; min-height: min(92vh, 820px); display: flex; align-items: flex-end; padding: 150px 0 64px; overflow: hidden; background: #3b332e; }
+.hero .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(40,32,28,.78) 0%, rgba(40,32,28,.5) 55%, rgba(40,32,28,.25) 100%); }
+.hero .wrap { position: relative; z-index: 2; width: 100%; }
+.hero-grid { display: block !important; }
+.hero .hero-copy { max-width: 760px; }
+.hero .kicker { font-family: "Story Script", "Island Moments", cursive; font-weight: 400; font-size: clamp(3rem, 8vw, 6.4rem); line-height: 1.02; letter-spacing: 0; color: #fbf6ef; margin: 0 0 22px; text-transform: none; }
+.hero p.lede, .hero .lede { color: rgba(255,255,255,.92); font-size: 1.15rem; max-width: 46ch; margin: 0 0 30px; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 14px 36px; }
+.hero-link { color: #fff; text-decoration: none; font-family: var(--display); font-weight: 600; font-size: .9rem; letter-spacing: .14em; text-transform: uppercase; padding-bottom: 4px; border-bottom: 1px solid rgba(255,255,255,.6); }
+.hero-link::after { content: " \2192"; }
+.hero-link:hover { border-bottom-color: #fff; }
+html:lang(zh-HK) .hero .kicker, html[lang="zh-HK"] .hero .kicker { font-family: "Noto Serif HK", serif; font-size: clamp(2.2rem, 6vw, 4rem); }
+@media (max-width: 700px) { .hero { padding: 120px 0 44px; min-height: 86vh; } .hero::before { background: rgba(40,32,28,.55); } }
+
+/* header back to solid sand bar; hero sits below it; highlighted hero buttons */
+.site-header { position: sticky; top: 0; left: auto; right: auto; background: var(--porcelain); border-bottom: 1px solid var(--line); }
+.site-header .mark { color: #8c837c; font-weight: 700; }
+.site-header nav a, .site-header .lang-btn { color: var(--ink); }
+.site-header nav .nav-cta { background: var(--taupe); color: #fff; border: 0; }
+.site-header nav .nav-cta:hover { background: var(--plum-dark); color: #fff; }
+.site-header .lang-btn { border-color: var(--taupe); background: transparent; }
+.site-header :focus-visible { outline-color: var(--taupe); }
+.hero { padding: 72px 0 64px; min-height: min(80vh, 700px); }
+.hero .actions { gap: 16px; }
+.hero .btn { font-family: var(--display); font-weight: 800; letter-spacing: .18em; text-transform: uppercase; font-size: .85rem; padding: 18px 34px; border-radius: 999px; text-decoration: none; box-shadow: 0 6px 22px rgba(0,0,0,.28); }
+.hero .btn.btn-hero-primary { background: #fbf6ef; color: var(--plum-dark); border: 2px solid #fbf6ef; }
+.hero .btn.btn-hero-primary:hover { background: #fff; }
+.hero .btn.btn-hero-ghost { background: rgba(255,255,255,.14); color: #fff; border: 2px solid #fff; backdrop-filter: blur(3px); }
+.hero .btn.btn-hero-ghost:hover { background: #fff; color: var(--plum-dark); }
+@media (max-width: 700px) { .hero { padding: 56px 0 40px; } .hero .btn { padding: 16px 26px; } }

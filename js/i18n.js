@@ -5,7 +5,7 @@ window.ARCH_ZH = {
   'meta.desc': 'Arch Beauty 在[城市]提供半永久化妝：漸變霧眉、納米髮絲眉、4D 混合眉、微納米眼線及 3D 眼線。',
   'skip': '跳至內容',
   'nav.treatments': '療程', 'nav.how': '流程', 'nav.results': '作品', 'nav.book': '預約',
-  'hero.kicker': '[城市]半永久化妝',
+  'hero.kicker': '倫敦專業化妝師',
   'hero.h1': '眉與眼線，一筆一筆細心描繪。',
   'hero.lede': '霧眉、髮絲眉、混合眉，以及自然精緻的眼線。每個療程都會先作諮詢及敏感測試。',
   'hero.cta': '預約諮詢', 'hero.see': '查看療程',
