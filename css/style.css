@@ -322,3 +322,17 @@ html:lang(zh-HK) .treat-body h3 { font-family: 'Noto Sans HK', sans-serif; font-
 
 /* treatment photo: show the whole picture (both brows), not a 4:3 crop */
 .treat-art.has-photo img { aspect-ratio: 850 / 318; object-fit: cover; }
+
+/* tighter top section, bolder name */
+.mark, html:lang(zh-HK) .mark { font-weight: 700; }
+.hero { padding-block: 28px 44px; }
+.hero-grid { align-items: center; gap: 28px; }
+.hero .kicker { font-size: 1.2rem; margin-bottom: 16px; color: var(--ink); }
+.hero .lede, .hero p:not(.kicker):not(.actions) { font-size: 1.2rem; line-height: 1.7; max-width: 36ch; }
+.hero-frame.has-photo { max-width: 440px; }
+.hero-frame.has-photo img { aspect-ratio: 16 / 11; }
+@media (min-width: 860px) {
+  .hero { padding-block: 36px 52px; }
+  .hero-grid { grid-template-columns: 1fr 1fr; gap: 56px; }
+}
+@media (min-width: 860px) { #treatments.block { padding-top: 40px; } }
