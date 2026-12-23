@@ -1,17 +1,22 @@
-/* Arch Beauty. Change the colours in :root and everything follows. */
+/* Arch Beauty. Change the colours in :root and everything follows.
+   Look: sand background, warm taupe, thin script title, wide capitals, typewriter small print (from the Nano Brows posters). */
 
 :root {
-  --cocoa: #0b0b0b;       /* near black bands and footer */
-  --plum: #c9a96e;        /* the one accent colour: champagne gold */
-  --plum-dark: #e3cc9c;
-  --blush: #222222;       /* panels and arches */
-  --rose: #c9a96e;
-  --porcelain: #111111;   /* page background */
-  --ink: #f2f2f2;
-  --muted: #b4b4b4;
-  --line: #2f2f2f;
-  --display: 'Abril Fatface', 'Noto Serif HK', Georgia, serif;
-  --body: 'Roboto', 'Noto Sans HK', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --cocoa: #766d66;       /* taupe bands, footer */
+  --plum: #6e5444;        /* accent: deep mocha, for prices and small highlights */
+  --plum-dark: #4f3a2e;
+  --blush: #d9c8b6;       /* darker sand: arches, alternate bands */
+  --panel: #efe6db;       /* cards */
+  --rose: #e4d5c4;
+  --porcelain: #e4d5c4;   /* page background: sand */
+  --ink: #4a423c;
+  --muted: #6b625b;
+  --line: #c6b5a3;
+  --taupe: #7d746d;       /* pills and buttons */
+  --script: 'Sacramento', 'Noto Serif HK', cursive;
+  --display: 'Syne', 'Noto Sans HK', system-ui, sans-serif;
+  --mono: 'Fira Mono', 'Noto Sans HK', ui-monospace, monospace;
+  --body: 'Jost', 'Noto Sans HK', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --max: 1240px;
 }
 
@@ -188,7 +193,7 @@ button.btn { font: inherit; font-weight: 600; cursor: pointer; }
 #link-block .btn { min-width: 220px; text-align: center; }
 .stick-bar { display: none; }
 @media (max-width: 759px) {
-  .stick-bar { display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(11, 11, 11, 0.97); }
+  .stick-bar { display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(118, 109, 102, 0.97); }
   .stick-bar[hidden] { display: none; }
   .stick-bar .btn { flex: 1; text-align: center; padding-inline: 10px; background: #1f7a4d; border-color: #1f7a4d; color: #fff; }
   .stick-bar .btn + .btn { flex: 0 0 34%; background: #fff; border-color: #fff; color: var(--cocoa); }
@@ -212,82 +217,108 @@ button.btn { font: inherit; font-weight: 600; cursor: pointer; }
   .section-lede { max-width: 64ch; }
 }
 
-/* photos: dropped into images/ and picked up automatically */
-.hero.has-photo { position: relative; overflow: hidden; background: #141414; color: #fff; min-height: min(78vh, 620px); display: flex; align-items: center; padding-block: 56px; }
-.hero.has-photo .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
-.hero.has-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,11,11,.78) 0%, rgba(11,11,11,.45) 55%, rgba(11,11,11,.1) 100%); }
-.hero.has-photo .hero-grid { position: relative; z-index: 1; grid-template-columns: 1fr; }
-.hero.has-photo .hero-frame { display: none; }
-.hero.has-photo h1, .hero.has-photo .kicker { color: #fff; }
-.hero.has-photo .lede { color: #f0f0f0; }
-.hero.has-photo .btn { color: #fff; border-color: #fff; }
-.hero.has-photo .btn:hover { background: #fff; color: var(--ink); }
-.hero.has-photo .btn-primary { background: #fff; border-color: #fff; color: var(--ink); }
-.hero.has-photo .btn-primary:hover { background: #fff; border-color: #fff; }
-@media (max-width: 859px) { .hero.has-photo::after { background: rgba(11,11,11,.62); } }
+/* ---- sand and taupe theme ---- */
+.site-header { background: var(--porcelain); color: var(--ink); border-bottom: 1px solid var(--line); }
+.mark { font-family: var(--script); font-weight: 400; font-size: 2.3rem; letter-spacing: 0; color: var(--ink); line-height: 1; }
+.mark svg { color: var(--taupe); }
+.site-header nav a { color: var(--ink); font-family: var(--mono); font-size: 0.85rem; letter-spacing: 0.02em; text-transform: none; font-weight: 400; }
+.site-header nav a:hover { color: var(--plum-dark); }
+.site-header nav .nav-cta { background: var(--taupe); color: #fff; border-radius: 999px; font-family: var(--display); font-weight: 700; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; padding-inline: 18px; }
+.site-header nav .nav-cta:hover { background: var(--plum-dark); color: #fff; }
+.site-header :focus-visible { outline-color: var(--plum-dark); }
+.lang-btn { color: var(--ink); border: 1.5px solid var(--taupe); border-radius: 999px; background: transparent; text-transform: none; }
+.lang-btn:hover { background: var(--taupe); color: #fff; }
 
-.treat-art.has-photo { padding: 0; overflow: hidden; background: var(--blush); }
-.treat-art.has-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+h1 { font-family: var(--script); font-weight: 400; font-size: clamp(3.1rem, 7vw, 5.2rem); line-height: 1.05; color: var(--ink); }
+h2 { font-family: var(--display); font-weight: 700; font-size: clamp(1.15rem, 2.2vw, 1.5rem); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); line-height: 1.3; }
+h3, .faq dt { font-family: var(--display); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.35; }
+.kicker { font-family: var(--mono); color: var(--muted); text-transform: none; letter-spacing: 0.04em; font-size: 0.95rem; }
+.section-lede, .treat-meta, figcaption, .details dt { font-family: var(--mono); font-size: 0.92rem; }
+.treat-meta { color: var(--plum) !important; }
+html:lang(zh-HK) h1 { font-family: 'Noto Serif HK', serif; font-weight: 600; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.25; }
+html:lang(zh-HK) h2, html:lang(zh-HK) h3, html:lang(zh-HK) .faq dt { font-family: 'Noto Sans HK', sans-serif; font-weight: 700; letter-spacing: 0.08em; text-transform: none; }
+html:lang(zh-HK) .mark { font-family: 'Noto Serif HK', serif; font-size: 1.5rem; }
+html:lang(zh-HK) .section-lede, html:lang(zh-HK) .treat-meta, html:lang(zh-HK) figcaption, html:lang(zh-HK) .details dt, html:lang(zh-HK) .kicker, html:lang(zh-HK) .site-header nav a { font-family: 'Noto Sans HK', sans-serif; }
 
-.studio-grid { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
-.studio-slot { border-radius: 14px; overflow: hidden; background: var(--blush); min-height: 160px; }
-.ph-room { width: 100%; height: 100%; min-height: 160px; aspect-ratio: 4 / 3; display: grid; place-items: end start; padding: 14px; border: 2px dashed #bbb; border-radius: 14px; color: var(--muted); font-weight: 500; }
-.studio-slot.has-photo { border: 0; }
-.studio-slot.has-photo img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-@media (min-width: 860px) {
-  .studio-grid { grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 1fr 1fr; }
-  .studio-slot.s-wide { grid-row: span 2; }
-  .studio-slot, .ph-room, .studio-slot.has-photo img { aspect-ratio: auto; }
-  .studio-slot { min-height: 0; }
-  .ph-room { min-height: 220px; }
-}
-.gallery .ph.has-photo { border: 0; display: block; padding: 0; background: none; }
-.hero.has-photo .hero-copy { max-width: 600px; }
-@media (min-width: 860px) { .studio-slot:nth-child(4) { grid-column: span 2; } }
-
-/* monochrome with one accent: rose */
-a:hover { color: var(--plum-dark); }
-.treat-body h3::after { content: ""; display: block; width: 28px; height: 3px; border-radius: 2px; background: var(--plum); margin-top: 6px; }
-.treat-meta { border-top: 1px solid var(--line); padding-top: 10px; }
-
-/* dark theme: black, white and one champagne gold accent, heavy display serif, capitals on buttons and menu */
-.site-header { background: #262626; }
-.site-header nav a { text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.88rem; font-weight: 500; }
-.site-header nav .nav-cta { border-radius: 0; background: var(--plum); color: #0b0b0b; }
-.site-header nav .nav-cta:hover { background: #fff; color: #0b0b0b; }
-.lang-btn { border-radius: 0; text-transform: uppercase; }
-.lang-btn:hover { background: #fff; color: #0b0b0b; }
-.kicker { text-transform: uppercase; letter-spacing: 0.22em; font-size: 0.85rem; }
-.btn, button.btn { border-radius: 0; text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.92rem; font-weight: 500; border-width: 1.5px; border-color: var(--ink); color: var(--ink); }
-.btn:hover { background: var(--ink); color: #111; }
-.btn-primary { background: var(--plum); border-color: var(--plum); color: #0b0b0b; }
-.btn-primary:hover { background: #fff; border-color: #fff; color: #0b0b0b; }
+.btn, button.btn { border-radius: 999px; border: 1.5px solid var(--taupe); color: var(--ink); background: transparent; font-family: var(--display); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; }
+.btn:hover { background: var(--taupe); color: #fff; border-color: var(--taupe); }
+.btn-primary { background: var(--taupe); border-color: var(--taupe); color: #fff; }
+.btn-primary:hover { background: var(--plum-dark); border-color: var(--plum-dark); color: #fff; }
 .btn-wa { background: #1f7a4d; border-color: #1f7a4d; color: #fff; }
 .btn-wa:hover { background: #17603c; border-color: #17603c; color: #fff; }
-.stick-bar .btn + .btn { background: #fff; border-color: #fff; color: #0b0b0b; }
-.block-blush { background: #181818; }
-.treat { background: #161616; border-radius: 4px; }
-.field input, .field select, .field textarea { background: #1a1a1a; color: var(--ink); border-color: #3c3c3c; border-radius: 4px; }
-.field input::placeholder, .field textarea::placeholder { color: #8a8a8a; }
-.embed { background: #1a1a1a; }
-.ph, .ph-room { border-color: #4a4a4a; }
-.ph { background: #1a1a1a; }
-.hero.has-photo .btn-primary { background: var(--plum); border-color: var(--plum); color: #0b0b0b; }
-.hero.has-photo .btn-primary:hover { background: #fff; border-color: #fff; }
-.hero.has-photo .btn:hover { background: #fff; color: #0b0b0b; }
-html:lang(zh-HK) .mark { font-family: var(--display); font-size: 1.5rem; }
-html:lang(zh-HK) .btn, html:lang(zh-HK) .site-header nav a, html:lang(zh-HK) .kicker { letter-spacing: 0.04em; text-transform: none; }
-.field input:not([type="checkbox"]), .field select, .field textarea { background: #1a1a1a; color: var(--ink); border-color: #3c3c3c; border-radius: 4px; }
-.field select option { background: #1a1a1a; color: var(--ink); }
+html:lang(zh-HK) .btn { letter-spacing: 0.1em; font-family: 'Noto Sans HK', sans-serif; font-size: 0.95rem; }
+a { color: var(--plum); }
+a:hover { color: var(--plum-dark); }
 
-/* header name: easier to read than the script */
-.mark { font-family: 'Dancing Script', 'Brush Script MT', cursive; font-weight: 400; font-size: 1.9rem; letter-spacing: 0; }
+/* photo frames: rounded, with a taupe edge, like the posters */
+.pill { position: absolute; z-index: 2; background: var(--taupe); color: #fff; font-family: var(--display); font-weight: 800; font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; padding: 8px 20px; border-radius: 999px; line-height: 1.2; }
+html:lang(zh-HK) .pill { font-family: 'Noto Sans HK', sans-serif; letter-spacing: 0.15em; font-size: 0.9rem; }
+.hero-frame.has-photo { width: 100%; max-width: 520px; }
+.hero-frame.has-photo img { width: 100%; aspect-ratio: 81 / 68; object-fit: cover; border: 3px solid #a89f98; border-radius: 44px; display: block; }
+@media (min-width: 860px) { .hero-frame.has-photo { justify-self: end; } }
 
-/* white sections (treatments, studio): the same rules, with light colours swapped in */
-.block-light { --porcelain: #ffffff; --ink: #141414; --muted: #555555; --line: #e3e3e3; --blush: #f1f1f1; --plum: #8a6a2f; --plum-dark: #6b5120; background: #fff; color: var(--ink); }
-.block-light .treat { background: #fff; }
-.block-light .treat-art.has-photo { background: #f1f1f1; }
-.block-light .art { color: var(--plum); }
-.block-light .btn { color: var(--ink); border-color: var(--ink); }
-.block-light .ph-room { border-color: #bbb; color: var(--muted); }
-.block-light .studio-slot { background: #f1f1f1; }
+.treat { background: var(--panel); border-radius: 16px; border-color: var(--line); }
+.treat-art.has-photo { padding: 0; overflow: hidden; background: var(--blush); border-radius: 22px; }
+.treat-art.has-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+
+.visit-grid { display: grid; gap: 14px; }
+.visit-grid li { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; }
+.visit-grid h3 { margin-bottom: 8px; }
+.visit-grid p { color: var(--muted); font-family: var(--mono); font-size: 0.92rem; }
+@media (min-width: 860px) { .visit-grid { grid-template-columns: repeat(3, 1fr); gap: 22px; } }
+
+.ba-grid { display: grid; gap: 34px; }
+@media (min-width: 860px) { .ba-grid { grid-template-columns: 1fr 1fr; gap: 44px; } }
+.ba-pair { display: grid; gap: 16px; }
+.ba-frame { position: relative; }
+.ba-frame img { width: 100%; aspect-ratio: 856 / 322; object-fit: cover; border: 3px solid #a89f98; border-radius: 44px; display: block; }
+.pill-before { top: -6px; left: -6px; }
+.pill-after { bottom: -6px; right: -6px; }
+.ba figcaption { margin-top: 14px; text-align: center; color: var(--muted); }
+@media (max-width: 559px) { .ba-frame img { border-radius: 30px; } .pill { font-size: 0.68rem; padding: 6px 14px; } }
+
+.field input:not([type="checkbox"]), .field select, .field textarea { background: #f6efe7; color: var(--ink); border: 1.5px solid var(--line); border-radius: 12px; }
+.block-blush { background: var(--blush); }
+.block-ink { background: var(--cocoa); }
+.steps p { color: #eee6dd; }
+.embed { background: #f6efe7; }
+button.btn.btn-primary { background: var(--taupe); border-color: var(--taupe); color: #fff; }
+button.btn.btn-primary:hover { background: var(--plum-dark); border-color: var(--plum-dark); }
+
+/* name in the header: the wide capitals from the posters, no logo mark */
+.mark { font-family: var(--display); font-weight: 800; font-size: 1rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--taupe); }
+html:lang(zh-HK) .mark { font-family: var(--display); font-size: 1rem; }
+@media (max-width: 559px) { .mark { font-size: 0.9rem; letter-spacing: 0.2em; } }
+
+/* header name: thin capitals, all the same height */
+.mark, html:lang(zh-HK) .mark { font-family: 'Jost', 'Noto Sans HK', sans-serif; font-weight: 300; font-size: 1.15rem; letter-spacing: 0.34em; text-transform: uppercase; color: var(--ink); }
+@media (max-width: 559px) { .mark, html:lang(zh-HK) .mark { font-size: 1rem; letter-spacing: 0.28em; } }
+
+/* header name a little heavier; headline in a refined serif; treatment names in the poster script */
+.mark, html:lang(zh-HK) .mark { font-weight: 400; }
+h1 { font-family: 'Cormorant Garamond', 'Noto Serif HK', Georgia, serif; font-weight: 500; font-size: clamp(2.7rem, 5.6vw, 4.4rem); line-height: 1.08; letter-spacing: -0.005em; color: var(--ink); }
+.treat-body h3 { font-family: var(--script); font-weight: 400; font-size: 2.1rem; letter-spacing: 0; text-transform: none; line-height: 1.1; color: var(--ink); }
+.treat-body h3::after { margin-top: 8px; }
+html:lang(zh-HK) .treat-body h3 { font-family: 'Noto Sans HK', sans-serif; font-weight: 700; font-size: 1.1rem; letter-spacing: 0.08em; }
+
+/* fonts chosen by the client: Lato (name), Island Moments (headline), League Script (treatment names) */
+.mark, html:lang(zh-HK) .mark { font-family: 'Lato', 'Noto Sans HK', sans-serif; font-weight: 400; font-size: 1.1rem; letter-spacing: 0.32em; text-transform: uppercase; }
+h1 { font-family: 'Island Moments', 'Noto Serif HK', cursive; font-weight: 400; font-size: clamp(3.6rem, 8.5vw, 6.4rem); line-height: 1; letter-spacing: 0; }
+.treat-body h3 { font-family: 'League Script', 'Noto Serif HK', cursive; font-weight: 400; font-size: 2.1rem; letter-spacing: 0; text-transform: none; line-height: 1.15; }
+html:lang(zh-HK) h1 { font-family: 'Noto Serif HK', serif; font-weight: 600; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.25; }
+html:lang(zh-HK) .treat-body h3 { font-family: 'Noto Sans HK', sans-serif; font-weight: 700; font-size: 1.1rem; line-height: 1.35; letter-spacing: 0.08em; }
+@media (max-width: 559px) { .mark, html:lang(zh-HK) .mark { font-size: 0.95rem; letter-spacing: 0.26em; } }
+
+/* fonts chosen by the client, round 2: Story Script (headline), Licorice (treatment names); name in the poster's light taupe */
+.mark, html:lang(zh-HK) .mark { color: #8c837c; }
+h1 { font-family: 'Story Script', 'Noto Serif HK', cursive; font-size: clamp(2.8rem, 6.2vw, 4.7rem); line-height: 1.12; }
+.treat-body h3 { font-family: 'Licorice', 'Noto Serif HK', cursive; font-size: 2.5rem; line-height: 1.05; }
+html:lang(zh-HK) h1 { font-family: 'Noto Serif HK', serif; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.25; }
+html:lang(zh-HK) .treat-body h3 { font-family: 'Noto Sans HK', sans-serif; font-size: 1.1rem; line-height: 1.35; }
+
+/* headline hidden from view (kept for screen readers and search engines) */
+.hero h1 { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.hero .kicker { font-size: 1.05rem; margin-bottom: 18px; }
+
+/* treatment photo: show the whole picture (both brows), not a 4:3 crop */
+.treat-art.has-photo img { aspect-ratio: 850 / 318; object-fit: cover; }

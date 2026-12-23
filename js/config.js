@@ -9,9 +9,9 @@ window.ARCH_CONFIG = {
   mode: 'whatsapp',
 
   // Country code first, no plus sign and no leading zero, for example 447123456789.
-  whatsapp: '',
+  whatsapp: '85260676671',
   // The phone number people can tap to call, for example 020 7123 4567. Leave empty to hide the call buttons.
-  phone: '',
+  phone: '+852 6067 6671',
 
   // Only for mode 'form'.
   formEndpoint: '',

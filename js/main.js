@@ -125,13 +125,5 @@
   function fill(el, src, alt, cls) {
     usePhoto(src, function (im) { im.alt = alt || ''; im.loading = 'lazy'; if (cls) im.className = cls; el.textContent = ''; el.appendChild(im); el.classList.add('has-photo'); });
   }
-  usePhoto('images/hero.jpg', function (im) {
-    var hero = document.getElementById('top');
-    im.alt = ''; im.className = 'hero-bg';
-    hero.insertBefore(im, hero.firstChild);
-    hero.classList.add('has-photo');
-  });
   Array.prototype.forEach.call(document.querySelectorAll('.treat-art'), function (el, i) { fill(el, 'images/treatment-' + (i + 1) + '.jpg', el.querySelector('svg') ? el.querySelector('svg').getAttribute('aria-label') : ''); });
-  Array.prototype.forEach.call(document.querySelectorAll('.studio-slot'), function (el, i) { fill(el, 'images/salon-' + (i + 1) + '.jpg', ''); });
-  Array.prototype.forEach.call(document.querySelectorAll('.gallery .ph'), function (el, i) { fill(el, 'images/result-' + (i + 1) + '.jpg', ''); });
 })();
