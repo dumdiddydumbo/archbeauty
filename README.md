@@ -54,6 +54,7 @@ Photos live in the `images/` folder and are already in place for the hero, one t
 |---|---|
 | `hero.jpg` | The photo beside the headline at the top |
 | `treatment-1.jpg` to `treatment-5.jpg` | Replaces the drawing for each treatment, in order: ombré powder, nano hair stroke, 4D combo, micro-nano eyeliner, 3D eyeliner. `treatment-2.jpg` is already added. Any you leave out keep their drawing |
+| `wedding.jpg` | The photo beside Wedding and events makeup in Our services. Until you add it, a placeholder box shows |
 | `result-1-before.jpg`, `result-1-after.jpg`, `result-2-before.jpg`, `result-2-after.jpg` | The Results section. The "Before" and "After" labels are added by the page, so use plain photos without text on them. To add a third pair, copy one of the Results list items in `index.html` |
 
 - The result photos are wide strips about 8 to 3 in shape. Crop new ones to the same shape.

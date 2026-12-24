@@ -125,6 +125,7 @@
   function fill(el, src, alt, cls) {
     usePhoto(src, function (im) { im.alt = alt || ''; im.loading = 'lazy'; if (cls) im.className = cls; el.textContent = ''; el.appendChild(im); el.classList.add('has-photo'); });
   }
+  Array.prototype.forEach.call(document.querySelectorAll('.svc-photo'), function (el) { fill(el, 'images/wedding.jpg', 'Wedding makeup by Arch Beauty'); });
   Array.prototype.forEach.call(document.querySelectorAll('.treat-art'), function (el, i) { fill(el, 'images/treatment-' + (i + 1) + '.jpg', el.querySelector('svg') ? el.querySelector('svg').getAttribute('aria-label') : ''); });
 })();
 

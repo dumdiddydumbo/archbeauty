@@ -644,3 +644,42 @@ html:lang(zh-HK) .site-header .mark-sub { font-family: 'Noto Sans HK', sans-seri
 .reveal-on .reveal { opacity: 0; transform: translateY(34px); transition: opacity 1s ease, transform 1s ease; }
 .reveal-on .reveal.in { opacity: 1; transform: none; }
 .reveal-on .about-card.reveal { transition-delay: .35s !important; }
+
+/* Chinese mode: keep the English words ("Arch Beauty", "4D") in the same fonts as the English page */
+:lang(zh-HK) { --body: 'Montserrat', 'Noto Sans HK', system-ui, sans-serif; --mono: 'Montserrat', 'Noto Sans HK', system-ui, sans-serif; }
+html:lang(zh-HK) body { font-family: var(--body); }
+html:lang(zh-HK) .block h2, html:lang(zh-HK) .about-text h2, html:lang(zh-HK) .svc-h, html:lang(zh-HK) .svc-wedding h3 { font-family: 'Playfair Display SC', 'Noto Serif HK', Georgia, serif; font-weight: 400; }
+html:lang(zh-HK) .treat-body h3 { font-family: 'Instrument Serif', 'Noto Serif HK', Georgia, serif; font-weight: 400; }
+html:lang(zh-HK) .site-header nav a, html:lang(zh-HK) .acc summary, html:lang(zh-HK) .site-header .top-strip a { font-family: 'Cormorant Garamond', 'Noto Serif HK', Georgia, serif; }
+html:lang(zh-HK) .site-header .mark-sub { font-family: 'Lato', 'Noto Sans HK', sans-serif; }
+html:lang(zh-HK) .section-lede, html:lang(zh-HK) .treat-meta, html:lang(zh-HK) figcaption, html:lang(zh-HK) .details dt, html:lang(zh-HK) .site-header nav a.nav-cta { font-family: inherit; }
+html:lang(zh-HK) .site-header nav .nav-cta { font-family: var(--display); }
+
+/* Chinese mode: header name must look exactly like the English one */
+html:lang(zh-HK) .site-header .brand-center .mark { letter-spacing: 0 !important; text-transform: none !important; text-indent: 0 !important; font-weight: 400 !important; font-family: var(--namefont), 'Lato', cursive !important; }
+
+/* ===== Our services and below: one consistent type system ===== */
+:root { --h-font: 'Playfair Display SC', 'Noto Serif HK', Georgia, serif; }
+.block h2 { font-family: var(--h-font); font-weight: 400; font-size: clamp(2rem, 4.2vw, 2.7rem); letter-spacing: .01em; line-height: 1.15; }
+.block h3, .block .svc-h, .acc summary { font-family: var(--h-font); font-weight: 400; text-transform: none; letter-spacing: .01em; line-height: 1.25; color: var(--plum-dark); }
+.block h3, .acc summary { font-size: 1.3rem; }
+.block .svc-h { font-size: 1.8rem; }
+.block-ink h3 { color: #fff; }
+.block p, .block li, .block dd, .block dt, .block label, .acc details p, .treat-meta, .section-lede, .svc-sub, .note, figcaption, .details dt, .details dd { font-family: var(--body); font-size: 1rem; line-height: 1.65; letter-spacing: 0; text-transform: none; }
+.section-lede, .svc-sub, .treat-meta, .note, figcaption, .details dt { font-size: .95rem; }
+.details dt { font-weight: 600; color: var(--ink); }
+.block label { font-weight: 500; color: var(--ink); }
+.steps h3 { font-size: 1.2rem; }
+.treat-body h3 { font-size: 1.45rem; }
+html:lang(zh-HK) .block h2, html:lang(zh-HK) .block h3, html:lang(zh-HK) .block .svc-h, html:lang(zh-HK) .acc summary, html:lang(zh-HK) .treat-body h3 { font-family: var(--h-font); font-weight: 400; }
+html:lang(zh-HK) .block p, html:lang(zh-HK) .block li, html:lang(zh-HK) .block dd, html:lang(zh-HK) .block dt, html:lang(zh-HK) .block label, html:lang(zh-HK) .treat-meta, html:lang(zh-HK) .section-lede, html:lang(zh-HK) .svc-sub, html:lang(zh-HK) .note, html:lang(zh-HK) figcaption { font-family: var(--body); }
+
+/* Wedding and events makeup: box with photo space on the right */
+.svc-wedding { display: grid; gap: 22px; max-width: none; text-align: left; align-items: stretch; padding: 28px; }
+.svc-wedding h3 { font-size: 1.8rem; margin-bottom: 10px; }
+.svc-wedding .treat-meta { justify-content: flex-start; }
+.svc-wedding-text { display: flex; flex-direction: column; justify-content: center; }
+.svc-photo { margin: 0; min-height: 220px; display: grid; place-items: center; text-align: center; padding: 18px; border: 1.5px dashed var(--taupe); border-radius: 10px; background: var(--rose); color: var(--muted); font-size: .95rem; overflow: hidden; }
+.svc-photo.has-photo { padding: 0; border: 0; }
+.svc-photo.has-photo img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 10px; }
+@media (min-width: 860px) { .svc-wedding { grid-template-columns: 1.1fr .9fr; gap: 36px; padding: 32px; } .svc-photo { min-height: 280px; } }
