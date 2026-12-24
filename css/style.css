@@ -683,3 +683,33 @@ html:lang(zh-HK) .block p, html:lang(zh-HK) .block li, html:lang(zh-HK) .block d
 .svc-photo.has-photo { padding: 0; border: 0; }
 .svc-photo.has-photo img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 10px; }
 @media (min-width: 860px) { .svc-wedding { grid-template-columns: 1.1fr .9fr; gap: 36px; padding: 32px; } .svc-photo { min-height: 280px; } }
+
+/* Wedding and events makeup: same pattern as the other two groups (heading, line, card) */
+.svc-h0 { margin-top: 28px; }
+.svc-wedding { display: none; }
+.treat-list.wed { margin-top: 8px; }
+.treat-list.wed .treat { grid-template-columns: 1fr; align-items: stretch; gap: 20px; }
+.treat-list.wed .treat-body { display: flex; flex-direction: column; justify-content: center; }
+.treat-list.wed .treat-body h3 { margin-bottom: 8px; }
+.treat-list.wed .svc-photo { min-height: 220px; }
+@media (min-width: 860px) { .treat-list.wed .treat { grid-template-columns: 1fr 340px; gap: 36px; } }
+@media (min-width: 1000px) { .treat-list.wed .treat { grid-column: 1 / -1; grid-template-columns: 1fr 360px; } .treat-list.wed .svc-photo { min-height: 240px; } }
+
+/* Highlight the "Our services" section heading */
+#treatments > .wrap > h2 {
+  display: flex; align-items: center; justify-content: center; gap: 22px;
+  font-size: clamp(2.3rem, 5vw, 3.2rem); color: var(--plum-dark); margin-bottom: 10px;
+}
+#treatments > .wrap > h2::before, #treatments > .wrap > h2::after {
+  content: ""; flex: 0 1 90px; height: 2px; background: #5a4538; opacity: .55;
+}
+#treatments > .wrap > .section-lede {
+  display: table; margin: 0 auto 34px; padding: 8px 22px;
+  background: #5a4538; color: #f6eee4; border-radius: 999px; font-size: .95rem;
+}
+
+/* Services lede: back to plain text (no brown pill) */
+#treatments > .wrap > .section-lede {
+  display: block; margin: 0 auto 30px; padding: 0;
+  background: none; color: var(--muted); border-radius: 0; font-size: 1rem;
+}
