@@ -127,3 +127,21 @@
   }
   Array.prototype.forEach.call(document.querySelectorAll('.treat-art'), function (el, i) { fill(el, 'images/treatment-' + (i + 1) + '.jpg', el.querySelector('svg') ? el.querySelector('svg').getAttribute('aria-label') : ''); });
 })();
+
+// gentle fade-in for the About box and each service as they scroll into view
+(function () {
+  var items = document.querySelectorAll('.about-card, .svc-wedding, .treat');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!items.length || reduce || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('reveal-on');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  Array.prototype.forEach.call(items, function (el, i) {
+    el.classList.add('reveal');
+    el.style.transitionDelay = ((i % 3) * 90) + 'ms';
+    io.observe(el);
+  });
+  // safety: never leave anything hidden
+  setTimeout(function () { Array.prototype.forEach.call(items, function (el) { el.classList.add('in'); }); }, 6000);
+})();

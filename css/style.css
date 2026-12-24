@@ -624,3 +624,23 @@ html:lang(zh-HK) .site-header .mark-sub { font-family: 'Noto Sans HK', sans-seri
 .site-header .mark-sub { margin-top: 2px; }
 .hero .hero-bg { object-position: 60% 24%; }
 @media (max-width: 700px) { .hero .hero-bg { object-position: 55% 30%; } }
+
+/* tagline closer to the name; I come to you removed */
+.site-header .brand-center .mark, html:lang(zh-HK) .site-header .brand-center .mark { line-height: .82; margin-bottom: -4px; }
+.site-header .mark-sub { margin-top: -6px; }
+.site-header .brand-center { padding: 6px 0 8px; }
+#treatments.block { padding-top: 120px; }
+@media (max-width: 700px) { #treatments.block { padding-top: 92px; } }
+.about-text p strong { font-weight: 600; color: var(--plum-dark); }
+.site-header .brand-center .mark, html:lang(zh-HK) .site-header .brand-center .mark { line-height: .95; margin-bottom: 0; }
+.site-header .mark-sub { margin-top: -2px; }
+.site-header .mark-sub { margin-top: 6px; }
+
+/* fade-in on scroll */
+.reveal-on .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.reveal-on .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal-on .reveal { opacity: 1; transform: none; transition: none; } }
+/* more noticeable fade-in */
+.reveal-on .reveal { opacity: 0; transform: translateY(34px); transition: opacity 1s ease, transform 1s ease; }
+.reveal-on .reveal.in { opacity: 1; transform: none; }
+.reveal-on .about-card.reveal { transition-delay: .35s !important; }
