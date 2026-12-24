@@ -375,3 +375,32 @@ html:lang(zh-HK) .hero .kicker, html[lang="zh-HK"] .hero .kicker { font-family: 
 .hero .btn.btn-hero-ghost { background: rgba(255,255,255,.14); color: #fff; border: 2px solid #fff; backdrop-filter: blur(3px); }
 .hero .btn.btn-hero-ghost:hover { background: #fff; color: var(--plum-dark); }
 @media (max-width: 700px) { .hero { padding: 56px 0 40px; } .hero .btn { padding: 16px 26px; } }
+
+.hero .kicker { font-family: "Playfair Display", "Noto Serif HK", Georgia, serif; font-weight: 500; letter-spacing: -.01em; line-height: 1.08; font-size: clamp(2.6rem, 6.4vw, 5rem); }
+
+
+/* headline: Instrument Serif */
+.hero .kicker { font-family: "Instrument Serif", "Noto Serif HK", Georgia, serif; font-weight: 400; letter-spacing: 0; line-height: 1.02; font-size: clamp(3rem, 7.4vw, 5.8rem); }
+
+/* I come to you matches How it works */
+.block-ink .section-lede { color: #eee6dd; }
+#visit .visit-grid li { background: transparent; border: 1px solid rgba(255,255,255,.18); }
+#visit .visit-grid p { color: #eee6dd; }
+
+/* one colour for every booking button */
+.site-header nav .nav-cta, .btn-primary, button.btn.btn-primary, .btn-wa, .hero .btn.btn-hero-primary, .stick-bar .btn-wa, .stick-bar a:first-child { background: #7d746d; border-color: #7d746d; color: #fff; }
+.site-header nav .nav-cta:hover, .btn-primary:hover, button.btn.btn-primary:hover, .btn-wa:hover, .hero .btn.btn-hero-primary:hover { background: #4f3a2e; border-color: #4f3a2e; color: #fff; }
+.hero .btn.btn-hero-primary { border: 2px solid #fff; }
+
+@media (max-width: 700px) { .stick-bar { background: rgba(58, 45, 37, 0.97); } .stick-bar .btn:first-child { border: 1px solid rgba(255,255,255,.5); } }
+.hero .btn.btn-hero-ghost { background: transparent; border-width: 1px; backdrop-filter: none; box-shadow: none; }
+
+/* chosen: muted olive "I come to you", dusty rose booking buttons */
+#visit.block { background: #9a9a82; color: #25251c; }
+#visit h2, #visit h3 { color: #1e1e16; }
+#visit .section-lede, #visit .visit-grid p { color: #2f2f24; }
+#visit .visit-grid li { background: rgba(255,255,255,.28); border: 1px solid rgba(40,40,30,.25); }
+.site-header nav .nav-cta, .btn-primary, button.btn.btn-primary, .btn-wa, .stick-bar .btn:first-child { background: #5a4538; border-color: #5a4538; color: #fff; }
+.hero .btn.btn-hero-primary { background: #5a4538; border: 2px solid #fff; color: #fff; }
+.site-header nav .nav-cta:hover, .btn-primary:hover, button.btn.btn-primary:hover, .btn-wa:hover, .hero .btn.btn-hero-primary:hover, .stick-bar .btn:first-child:hover { background: #3a2d25; border-color: #3a2d25; color: #fff; }
+.hero .btn.btn-hero-primary:hover { border-color: #fff; }
