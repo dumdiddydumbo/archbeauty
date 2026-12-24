@@ -40,7 +40,7 @@
   }
   if (tel) {
     $('call-link').hidden = false; $('call-link').href = 'tel:' + tel; $('call-num').textContent = CFG.phone;
-    $('stick-call').href = 'tel:' + tel;
+    $('stick-call').href = 'tel:' + tel; if ($('top-call')) { $('top-call').hidden = false; $('top-call').href = 'tel:' + tel; $('top-num').textContent = CFG.phone; }
   } else { $('call-link').hidden = true; $('stick-call').hidden = true; }
   if (!wa) { $('wa-link').hidden = true; $('stick-wa').hidden = true; }
   if (wa || tel) { $('stick-bar').hidden = false; document.body.classList.add('has-stick'); }
