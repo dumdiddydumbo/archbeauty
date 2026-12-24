@@ -6,7 +6,7 @@ window.ARCH_ZH = {
   'skip': '跳至內容',
   'nav.treatments': '服務', 'nav.home': '首頁', 'nav.about': '關於', 'nav.faq': '常見問題',
   'brand.sub': '專業化妝師',
-  'about.h2': '關於 Arch Beauty', 'about.p1': '[介紹化妝師：姓名、經驗年資、受訓背景，以及作品的特色。]', 'about.p2': '[她的風格，例如柔和自然的效果，以及服務對象：新娘、初次體驗者、補色客人。]', 'nav.how': '流程', 'nav.results': '作品', 'nav.book': '預約',
+  'hero.tag': '「以每一道弧線，雕琢優雅。」', 'about.h2': '關於 Arch Beauty', 'about.p1': '[介紹化妝師：姓名、經驗年資、受訓背景，以及作品的特色。]', 'about.p2': '[她的風格，例如柔和自然的效果，以及服務對象：新娘、初次體驗者、補色客人。]', 'nav.how': '流程', 'nav.results': '作品', 'nav.book': '預約',
   'hero.kicker': '專業化妝師',
   'hero.h1': '眉與眼線，一筆一筆細心描繪。',
   'hero.lede': '新娘化妝及眉毛重塑：霧眉、髮絲眉、混合眉，以及自然精緻的眼線。每個療程都會先作諮詢及敏感測試。',
